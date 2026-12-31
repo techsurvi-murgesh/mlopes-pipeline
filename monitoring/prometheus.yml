@@ -1,0 +1,19 @@
+# Prometheus configuration.
+#
+# Prometheus is an open-source metrics database. It works by "scraping"
+# (periodically fetching) the /metrics endpoint of each service and storing the
+# numbers over time, so you can graph and alert on them.
+#
+# Here we tell it to scrape our churn API every 5 seconds.
+
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  - job_name: "churn-api"
+    metrics_path: /metrics
+    static_configs:
+      # "api" is the service name from docker-compose; Docker's internal DNS
+      # resolves it to the API container. Port 8000 is where FastAPI listens.
+      - targets: ["api:8000"]

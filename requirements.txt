@@ -1,0 +1,24 @@
+# Runtime dependencies — everything needed to TRAIN and SERVE the model.
+#
+# WHY PIN VERSIONS?  "It worked on my machine" is the oldest bug in software.
+# Pinning version ranges means your teammate, your CI server, and your
+# production container all install compatible libraries, so the same code
+# behaves the same everywhere. The `~=` operator means "this minor version
+# or newer patch releases" (e.g. ~=2.2 allows 2.2.x but not 2.3).
+
+numpy~=2.1
+pandas~=2.2
+scikit-learn~=1.5
+joblib~=1.4
+
+# Experiment tracking + model registry.
+mlflow~=2.17
+
+# Model serving.
+fastapi~=0.115
+uvicorn[standard]~=0.30
+pydantic~=2.9
+pydantic-settings~=2.5
+
+# Observability — exposes Prometheus metrics from the API.
+prometheus-client~=0.21

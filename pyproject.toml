@@ -1,0 +1,38 @@
+# pyproject.toml — the modern standard for describing a Python project.
+#
+# It does two jobs here:
+#   1. Declares `churn` as an installable package using the "src layout"
+#      (source lives under src/, which prevents a whole class of import bugs).
+#   2. Configures our tools (pytest, ruff) in one place.
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "churn"
+version = "0.1.0"
+description = "An end-to-end MLOps example: train, serve, and monitor a churn model."
+requires-python = ">=3.11"
+readme = "README.md"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# --- pytest -----------------------------------------------------------------
+# `pythonpath = ["src"]` lets tests import `churn` without a separate install.
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-q"
+
+# --- ruff (linter + formatter) ---------------------------------------------
+# Ruff is an extremely fast, all-in-one code checker. Consistent style and
+# catching dead code / bugs early is part of production hygiene.
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]  # errors, pyflakes, import-sort, upgrades, bugbear

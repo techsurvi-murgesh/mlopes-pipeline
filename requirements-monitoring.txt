@@ -1,0 +1,4 @@
+# Optional: data-drift monitoring with Evidently.
+# Kept separate because it's a large dependency and isn't needed just to
+# train or serve. Install with:  pip install -r requirements-monitoring.txt
+evidently>=0.4,<0.5

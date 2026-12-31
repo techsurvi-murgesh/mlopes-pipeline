@@ -1,0 +1,16 @@
+# Grafana datasource provisioning.
+#
+# Grafana is the open-source dashboard tool that turns Prometheus numbers into
+# charts. This file auto-connects Grafana to Prometheus on startup so you don't
+# have to click through the UI to set it up.
+
+apiVersion: 1
+
+datasources:
+  - name: Prometheus
+    uid: prometheus
+    type: prometheus
+    access: proxy
+    url: http://prometheus:9090
+    isDefault: true
+    editable: true

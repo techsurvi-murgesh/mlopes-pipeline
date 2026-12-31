@@ -1,0 +1,7 @@
+# Development dependencies — testing and linting. Not shipped to production.
+-r requirements.txt
+
+pytest~=8.3
+httpx~=0.27        # used by FastAPI's TestClient to call the app in tests
+ruff~=0.6          # linter + formatter
+pre-commit~=4.0    # runs checks automatically before each git commit

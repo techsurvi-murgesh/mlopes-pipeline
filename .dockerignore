@@ -1,0 +1,13 @@
+# Keep the Docker build context small and clean (faster builds, smaller images).
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.git/
+mlruns/
+data/*.csv
+models/*.joblib
+models/*.json
+monitoring/drift_report.html
+*.egg-info/

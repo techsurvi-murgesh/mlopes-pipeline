@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+
+# Generated artifacts — these are OUTPUTS, not source. We don't commit them;
+# they are reproduced by `make train`. (In a bigger project you'd version data
+# and models with a tool like DVC or the MLflow registry instead.)
+data/*.csv
+models/*.joblib
+models/*.json
+mlruns/
+monitoring/drift_report.html
+
+# Local environment overrides (may contain secrets)
+.env
